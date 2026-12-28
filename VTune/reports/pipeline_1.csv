@@ -1,0 +1,2 @@
+distribution,n,queries,mode,build_workers,query_workers,build_ms,query_ms,distance_checks
+uniform,500000,5000000,serial,1,1,163.5578,3515.0425,126662054

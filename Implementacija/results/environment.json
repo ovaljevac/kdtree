@@ -1,0 +1,13 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+  "compiler": "g++ 16.2.0 (MSYS2 UCRT64), C++17, -O2 -static",
+  "data_seed": 12345,
+  "query_seed": 98765,
+  "date": "2026-11-10",
+  "query_comparisons_in_tests": 2608,
+  "validation_checks": 3,
+  "benchmark_queries_checked": 20000,
+  "independent_realizations_per_scenario": 1,
+  "timing_repetitions_per_scenario": 5
+}

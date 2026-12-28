@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Najbliži aerodrom · K-D stablo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <nav class="app-nav" id="app-nav" aria-label="Prikazi aplikacije" hidden>
+            <span class="app-name">K-D stablo</span>
+            <div class="segmented" role="group" aria-label="Odaberi prikaz">
+                <button id="show-performance" type="button" aria-pressed="true" aria-controls="performance">Performanse</button>
+                <button id="show-demo" type="button" aria-pressed="false" aria-controls="simulation">3D demonstracija</button>
+            </div>
+        </nav>
+        <section id="performance" aria-labelledby="performance-title" hidden>
+            <header class="intro performance-intro">
+                <h1 id="performance-title">Performanse K-D stabla</h1>
+                <div class="segmented performance-phases" role="group" aria-label="Faza projekta">
+                    <button id="perf-lv3" type="button" aria-pressed="true">LV3 · Obrada upita</button>
+                    <button id="perf-lv4" type="button" aria-pressed="false">LV4 · Izgradnja stabla</button>
+                    <button id="perf-lv34" type="button" aria-pressed="false">LV3+LV4 · Ukupno vrijeme</button>
+                </div>
+            </header>
+            <div class="panel performance-controls">
+                <label for="perf-distribution">Raspored stanica
+                    <select id="perf-distribution">
+                        <option value="uniform">Uniformni</option>
+                        <option value="clustered">Grupisani</option>
+                    </select>
+                </label>
+                <label id="perf-queries-control" for="perf-queries">Broj upita
+                    <select id="perf-queries">
+                        <option value="1000">1.000</option>
+                        <option value="10000000">10.000.000</option>
+                        <option value="30000000" selected>30.000.000</option>
+                        <option value="custom">Prilagođeno…</option>
+                    </select>
+                </label>
+                <label id="perf-pipeline-control" for="perf-pipeline" hidden>Broj upita
+                    <select id="perf-pipeline">
+                        <option value="30000000" selected>30.000.000</option>
+                        <option value="60000000">60.000.000</option>
+                        <option value="100000000">100.000.000</option>
+                        <option value="custom">Prilagođeno…</option>
+                    </select>
+                </label>
+                <label for="perf-stations">Broj stanica
+                    <select id="perf-stations">
+                        <option value="10000">10.000</option>
+                        <option value="100000">100.000</option>
+                        <option value="500000">500.000</option>
+                        <option value="5000000">5.000.000</option>
+                        <option value="10000000" selected>10.000.000</option>
+                        <option value="custom">Prilagođeno…</option>
+                    </select>
+                </label>
+                <label id="perf-custom-stations-control" for="perf-custom-stations" hidden>Unesi broj stanica
+                    <input id="perf-custom-stations" type="number" min="1" step="1" required>
+                </label>
+                <label id="perf-custom-queries-control" for="perf-custom-queries" hidden>Unesi broj upita
+                    <input id="perf-custom-queries" type="number" min="1" step="1" required>
+                </label>
+                <label for="perf-workers"><span id="perf-workers-label">Broj niti</span>
+                    <select id="perf-workers" disabled></select>
+                </label>
+                <div class="performance-action">
+                    <button id="run-performance" class="primary" type="button">Pokreni mjerenje</button>
+                    <button id="cancel-performance" class="secondary" type="button" hidden>Prekini mjerenje</button>
+                    <span id="perf-status" role="status">Učitavanje rezultata…</span>
+                </div>
+            </div>
+            <div class="performance-results" id="perf-results" hidden>
+                <section class="panel performance-chart" aria-labelledby="perf-chart-title">
+                    <header class="panel-header">
+                        <div>
+                            <h2 id="perf-chart-title">3D poređenje vremena obrade</h2>
+                            <p id="perf-scenario"></p>
+                        </div>
+                        <span class="chart-unit" id="perf-statistic"></span>
+                    </header>
+                    <div class="performance-scene">
+                        <canvas id="perf-flight" aria-label="3D poređenje izmjerenih izvedbi"></canvas>
+                        <div class="flight-controls">
+                            <button id="play-performance" class="secondary" type="button">Pokreni 3D poređenje</button>
+                            <label id="perf-replay-control" hidden>Brzina prikaza
+                                <select id="perf-replay">
+                                    <option value="1">Stvarno vrijeme (1:1)</option>
+                                    <option value="20">20× sporije</option>
+                                </select>
+                            </label>
+                            <output id="flight-time" aria-label="Proteklo vrijeme obrade"></output>
+                        </div>
+                    </div>
+                    <div class="comparison" id="perf-comparison"></div>
+                    <div class="chart-note" id="perf-flight-note">Trajanje leta jednako je izmjerenom vremenu obrade.</div>
+                </section>
+                <aside class="panel performance-summary" aria-label="Sažetak mjerenja">
+                    <h2>Najbrža izvedba</h2>
+                    <div id="perf-fastest" class="perf-fastest"></div>
+                    <p id="perf-insight"></p>
+                    <dl class="performance-details">
+                        <div><dt id="perf-check-label">Provjere udaljenosti</dt><dd id="perf-checks"></dd></div>
+                        <div><dt id="perf-throughput-label">Protok najbrže izvedbe</dt><dd id="perf-throughput"></dd></div>
+                    </dl>
+                    <p class="perf-verified" id="perf-verified">Sve izvedbe vraćaju iste rezultate.</p>
+                </aside>
+            </div>
+            <p class="performance-method" id="perf-method" hidden></p>
+        </section>
+        <div id="simulation">
+        <header class="intro">
+            <p class="kicker">NASP / simulacija prostorne pretrage</p>
+            <h1>Najbliži aerodrom</h1>
+            <p class="subtitle">Pomjeri avion i prati koje aerodrome K-D stablo provjerava ili preskače.</p>
+        </header>
+        <div class="workspace">
+            <section class="panel scene-panel" aria-labelledby="scene-title">
+                <header class="panel-header">
+                    <h2 id="scene-title">Karta leta</h2>
+                    <div class="segmented" role="group" aria-label="Pogled kamere">
+                        <button type="button" id="view-3d" aria-pressed="true">3D</button>
+                        <button type="button" id="view-top" aria-pressed="false">Odozgo</button>
+                    </div>
+                </header>
+                <div class="scene">
+                    <canvas id="map" aria-label="Avion i aerodromi, s prikazom podjele prostora i rezultata pretrage"></canvas>
+                    <span class="scene-hint">Klikni na kartu da pomjeriš avion</span>
+                </div>
+                <div class="legend" aria-label="Oznake na karti">
+                    <span><i class="marker plane"></i>Avion</span>
+                    <span><i class="marker visited"></i>Provjeren</span>
+                    <span><i class="marker best"></i>Najbolji</span>
+                    <span><i class="marker skipped"></i>Preskočen</span>
+                </div>
+                <div class="coordinates">
+                    <form class="scenario-controls" id="airport-scenario">
+                        <label for="airport-count">Broj aerodroma (1–32)
+                            <input id="airport-count" type="number" min="1" max="32" step="1" value="6" required>
+                        </label>
+                        <button type="submit" class="secondary">Nasumičan scenarij</button>
+                    </form>
+                    <label for="query-x"><span>Položaj X <output id="display-x">9</output></span><input id="query-x" type="range" min="0" max="10" step="0.1" value="9"></label>
+                    <label for="query-y"><span>Položaj Y <output id="display-y">2</output></span><input id="query-y" type="range" min="0" max="10" step="0.1" value="2"></label>
+                    <p>Udaljenost se računa po pravoj liniji u ravni X–Y. Visina aviona služi za 3D prikaz.</p>
+                </div>
+            </section>
+            <section class="panel inspector" aria-labelledby="trace-title">
+                <header class="panel-header trace-header">
+                    <h2 id="trace-title">Tok pretrage</h2>
+                    <div class="segmented" role="group" aria-label="Algoritam">
+                        <button type="button" id="mode-kd" aria-pressed="true">K-D stablo</button>
+                        <button type="button" id="mode-linear" aria-pressed="false">Linearna</button>
+                    </div>
+                </header>
+                <div class="tree-scroll">
+                    <div class="tree-view" id="tree-view" aria-label="Prikaz čvorova pretrage"></div>
+                </div>
+                <div class="trace-info" aria-live="polite" aria-atomic="true">
+                    <div class="step-label" id="step-label">Korak 0</div>
+                    <h3 id="step-title">Spremno za pretragu</h3>
+                    <p id="step-detail"></p>
+                </div>
+                <dl class="metrics">
+                    <div><dt>Provjereno</dt><dd id="checks">0 / 6</dd></div>
+                    <div><dt>Najbolji aerodrom</dt><dd id="best">—</dd></div>
+                    <div><dt>Kvadrat udaljenosti</dt><dd id="distance">—</dd></div>
+                </dl>
+                <div class="transport" role="group" aria-label="Kontrole simulacije">
+                    <button type="button" class="secondary" id="reset" aria-label="Vrati na početak" title="Vrati na početak">↺</button>
+                    <button type="button" class="secondary" id="previous">Nazad</button>
+                    <button type="button" class="primary" id="play">Pokreni</button>
+                    <button type="button" class="secondary" id="next">Dalje</button>
+                </div>
+            </section>
+        </div>
+        </div>
+        <footer>Omer Valjevac, Hamza Hadžić i Ibrahim Tabaković</footer>
+    </main>
+    <script src="algorithm.js" defer></script>
+    <script src="scene.js" defer></script>
+    <script src="simulation.js" defer></script>
+    <script src="performance.js" defer></script>
+</body>
+</html>

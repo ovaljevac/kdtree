@@ -1,0 +1,4 @@
+distribution,n,queries,mode,build_workers,query_workers,build_ms,query_ms,distance_checks
+uniform,500000,5000000,serial,1,1,156.8959,3912.1611,126662054
+uniform,500000,5000000,lv3,1,2,170.1965,1986.4102,126662054
+uniform,500000,5000000,lv34,2,2,124.3664,2039.3143,126662054

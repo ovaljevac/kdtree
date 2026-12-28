@@ -1,0 +1,17 @@
+Elapsed Time: 3.786s
+    CPU Time: 3.738s
+        Effective Time: 3.738s
+        Spin Time: 0s
+        Overhead Time: 0s
+    Total Thread Count: 1
+    Paused Time: 0s
+
+Top Hotspots
+Function          Module           CPU Time  % of CPU Time(%)
+----------------  ---------------  --------  ----------------
+func@0x14002c750  kd_pipeline.exe    3.408s             91.2%
+func@0x1400cc6e0  kd_pipeline.exe    0.110s              2.9%
+func@0x1400c54c0  kd_pipeline.exe    0.094s              2.5%
+func@0x140026240  kd_pipeline.exe    0.032s              0.8%
+malloc_base       ucrtbase.dll       0.031s              0.8%
+[Others]          N/A                0.064s              1.7%

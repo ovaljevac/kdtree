@@ -1,0 +1,17 @@
+Elapsed Time: 6.813s
+    CPU Time: 11.899s
+        Effective Time: 11.797s
+        Spin Time: 0.102s
+        Overhead Time: 0s
+    Total Thread Count: 148
+    Paused Time: 0s
+
+Top Hotspots
+Function               Module           CPU Time  % of CPU Time(%)
+---------------------  ---------------  --------  ----------------
+func@0x14002c750       kd_pipeline.exe   10.903s             91.6%
+func@0x1400c54c0       kd_pipeline.exe    0.217s              1.8%
+func@0x1400cc6e0       kd_pipeline.exe    0.140s              1.2%
+func@0x1400ae2a0       kd_pipeline.exe    0.120s              1.0%
+WaitForSingleObjectEx  KERNELBASE.dll     0.102s              0.9%
+[Others]               N/A                0.417s              3.5%

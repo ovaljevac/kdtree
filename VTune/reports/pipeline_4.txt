@@ -1,0 +1,17 @@
+Elapsed Time: 7.370s
+    CPU Time: 11.607s
+        Effective Time: 11.570s
+        Spin Time: 0.037s
+        Overhead Time: 0s
+    Total Thread Count: 64
+    Paused Time: 0s
+
+Top Hotspots
+Function          Module           CPU Time  % of CPU Time(%)
+----------------  ---------------  --------  ----------------
+func@0x14002c750  kd_pipeline.exe   10.764s             92.7%
+func@0x1400c54c0  kd_pipeline.exe    0.171s              1.5%
+func@0x140026240  kd_pipeline.exe    0.128s              1.1%
+func@0x1400cc6e0  kd_pipeline.exe    0.117s              1.0%
+func@0x1400ae2a0  kd_pipeline.exe    0.109s              0.9%
+[Others]          N/A                0.318s              2.7%

@@ -1,0 +1,17 @@
+Elapsed Time: 5.206s
+    CPU Time: 5.528s
+        Effective Time: 5.325s
+        Spin Time: 0.203s
+        Overhead Time: 0s
+    Total Thread Count: 100
+    Paused Time: 0s
+
+Top Hotspots
+Function               Module          CPU Time  % of CPU Time(%)
+---------------------  --------------  --------  ----------------
+func@0x1400dabc0       kd_build.exe      2.629s             47.6%
+malloc_base            ucrtbase.dll      0.741s             13.4%
+func@0x140029330       kd_build.exe      0.721s             13.0%
+free_base              ucrtbase.dll      0.249s              4.5%
+WaitForSingleObjectEx  KERNELBASE.dll    0.203s              3.7%
+[Others]               N/A               0.984s             17.8%
