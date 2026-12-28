@@ -1,0 +1,19 @@
+workers,batches,mean_ms
+1,300,10.0111063333
+Elapsed Time: 3.164s
+    CPU Time: 3.133s
+        Effective Time: 3.100s
+        Spin Time: 0.033s
+        Overhead Time: 0s
+    Total Thread Count: 1
+    Paused Time: 0s
+
+Top Hotspots
+Function                                                                                                                                                                                                                                                                           Module           CPU Time  % of CPU Time(%)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------  --------  ----------------
+malloc_base                                                                                                                                                                                                                                                                        ucrtbase.dll       0.453s             14.4%
+std::unordered_set<unsigned long long, std::hash<unsigned long long>, std::equal_to<unsigned long long>, std::allocator<unsigned long long>>::insert                                                                                                                               kd_airports.exe    0.439s             14.0%
+KdTree::build(std::vector<Station, std::allocator<Station>>&, unsigned long long, unsigned long long, int, unsigned long long)::{lambda(Station const&Station const&)#1}::operator()                                                                                               kd_airports.exe    0.396s             12.7%
+std::nth_element<__gnu_cxx::__normal_iterator<Station*, std::vector<Station, std::allocator<Station>>>, KdTree::build(std::vector<Station, std::allocator<Station>>&, unsigned long long, unsigned long long, int, unsigned long long)::{lambda(Station const&Station const&)#1}>  kd_airports.exe    0.268s              8.6%
+KdTree::build(std::vector<Station, std::allocator<Station>>&, unsigned long long, unsigned long long, int, unsigned long long)::{lambda(Station const&Station const&)#1}::operator()                                                                                               kd_airports.exe    0.253s              8.1%
+[Others]                                                                                                                                                                                                                                                                           N/A                1.323s             42.2%

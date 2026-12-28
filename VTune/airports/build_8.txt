@@ -1,0 +1,25 @@
+workers,batches,mean_ms
+8,300,13.3641073333
+Elapsed Time: 4.181s
+    CPU Time: 2.490s
+        Effective Time: 1.448s
+        Spin Time: 1.042s
+         | A significant portion of CPU time is spent waiting. Use this metric
+         | to discover which synchronizations are spinning. Consider adjusting
+         | spin wait parameters, changing the lock implementation (for example,
+         | by backing off then descheduling), or adjusting the synchronization
+         | granularity.
+         |
+        Overhead Time: 0s
+    Total Thread Count: 904
+    Paused Time: 0s
+
+Top Hotspots
+Function                                                                                                                                                      Module           CPU Time  % of CPU Time(%)
+------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------  --------  ----------------
+WaitForSingleObjectEx                                                                                                                                         KERNELBASE.dll     0.975s             39.2%
+std::unordered_set<unsigned long long, std::hash<unsigned long long>, std::equal_to<unsigned long long>, std::allocator<unsigned long long>>::insert          kd_airports.exe    0.414s             16.6%
+malloc_base                                                                                                                                                   ucrtbase.dll       0.410s             16.5%
+std::unordered_set<unsigned long long, std::hash<unsigned long long>, std::equal_to<unsigned long long>, std::allocator<unsigned long long>>::~unordered_set  kd_airports.exe    0.247s              9.9%
+std::vector<KdTree::Node, std::allocator<KdTree::Node>>::resize                                                                                               kd_airports.exe    0.066s              2.6%
+[Others]                                                                                                                                                      N/A                0.378s             15.2%

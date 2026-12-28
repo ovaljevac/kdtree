@@ -24,18 +24,18 @@
     const milliseconds = new Intl.NumberFormat('bs-BA', {minimumFractionDigits: 3, maximumFractionDigits: 3});
     const decimal = new Intl.NumberFormat('bs-BA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const standardWorkers = [1, 2, 4];
-    const pipelineRuns = new Map([['serial', 'Osnovna'], ['lv3', 'LV3'], ['lv34', 'LV3+LV4']]);
+    const pipelineRuns = new Map([['serial', 'Osnovna'], ['lv3', 'Samo upiti'], ['lv34', 'Obje faze']]);
     const buildThreshold = 16384;
     const modes = {
         lv3: {queries: queryCount, header: 'distribution,n,queries,repeat,workers,query_ms,distance_checks',
             title: '3D poređenje obrade upita', unit: 'upita',
             method: 'Stablo je unaprijed izgrađeno. Mjeri se obrada blokova do 500.000 upita, uključujući pokretanje i čekanje niti.'},
         lv4: {header: 'distribution,n,station_seed,repeat,workers,build_ms,verified_queries',
-            title: '3D poređenje izgradnje stabla', unit: 'stanica',
-            method: 'Mjeri se cijeli konstruktor stabla. Isti skup stanica koristi se za svaki broj niti. Provjera upita slijedi poslije mjerenja.'},
+            title: '3D poređenje izgradnje stabla', unit: 'aerodroma',
+            method: 'Mjeri se cijeli konstruktor stabla. Isti skup aerodroma koristi se za svaki broj niti. Provjera upita slijedi poslije mjerenja.'},
         lv34: {queries: pipelineCount, header: 'distribution,n,queries,mode,build_workers,query_workers,build_ms,query_ms,distance_checks',
             title: '3D poređenje ukupnog vremena', unit: 'upita',
-            method: 'Izvedbe grade K-D stablo za isti skup stanica i obrađuju iste upite u blokovima. Provjera rezultata i generisanje podataka odvijaju se izvan mjerenja.'}
+            method: 'Izvedbe grade K-D stablo za isti skup aerodroma i obrađuju iste upite u blokovima. Provjera rezultata i generisanje podataka odvijaju se izvan mjerenja.'}
     };
     const settings = {
         lv3: {stations: '10000', customStations: '10000', customQueries: '1000', workers: 'standard'},
@@ -106,7 +106,7 @@
 
     function formatCount(count, isBuild) {
         const form = plurals.select(count);
-        const noun = isBuild ? (form === 'few' ? 'stanice' : 'stanica') : (form === 'one' ? 'upit' : 'upita');
+        const noun = isBuild ? (form === 'one' ? 'aerodrom' : 'aerodroma') : (form === 'one' ? 'upit' : 'upita');
         return `${number.format(count)} ${noun}`;
     }
 
@@ -284,8 +284,8 @@
         byId('perf-checks').textContent = `${number.format(scenario.checks)} po izvedbi`;
         if (combined) {
             const savedBuild = compared.buildTime - combined.buildTime;
-            byId('perf-throughput-label').textContent = 'LV4 · Razlika u izgradnji';
-            byId('perf-throughput').textContent = `${formatTime(Math.abs(savedBuild), true)} ${savedBuild >= 0 ? 'kraće' : 'duže'} nego u LV3`;
+            byId('perf-throughput-label').textContent = 'Razlika u izgradnji';
+            byId('perf-throughput').textContent = `${formatTime(Math.abs(savedBuild), true)} ${savedBuild >= 0 ? 'kraće' : 'duže'} nego uz paralelne upite`;
         } else {
             byId('perf-throughput-label').textContent = 'Protok obrade upita';
             byId('perf-throughput').textContent = `${number.format(scenario.size * 1000 / bestRun.queryTime)} upita/s`;
@@ -293,7 +293,7 @@
         byId('perf-verified').hidden = !combined;
         byId('perf-flight-note').textContent = 'Avioni čekaju izgradnju svog stabla, zatim lete tokom obrade upita. Sva vremena u sekundama prikazana su na skali 1:1.';
         byId('perf-method').textContent = modes.lv34.method + ' Brojevi niti u tabeli označavaju izgradnju + obradu upita.' +
-            (combined && scenario.stations < buildThreshold ? ' Ispod 16.384 stanice svako stablo gradi jedna nit.' : '');
+            (combined && scenario.stations < buildThreshold ? ' Ispod 16.384 aerodroma svako stablo gradi jedna nit.' : '');
         elapsed = 0;
         longest = Math.max(...ordered.map(([, , run]) => run.time));
         lanes = ordered.map(([key, name, run]) => ({
@@ -349,7 +349,7 @@
         }
         const stationsLabel = formatCount(scenario.stations, true);
         byId('perf-scenario').textContent = isBuild ? stationsLabel : `${stationsLabel} · ${formatCount(scenario.size, false)}`;
-        setStatus(scenario.fresh ? 'Mjerenje završeno' : `Sačuvano mjerenje ${phase === 'lv34' ? 'LV3+LV4' : phase.toUpperCase()}`);
+        setStatus(scenario.fresh ? 'Mjerenje završeno' : `Sačuvano mjerenje`);
         if (phase === 'lv34') {
             drawPipeline(scenario);
             drawFlight();
@@ -366,7 +366,7 @@
         const belowThreshold = isBuild && scenario.stations < buildThreshold;
         byId('perf-statistic').textContent = repetitions > 1 ? `Medijana od ${repetitions} mjerenja` : 'Jedno mjerenje';
         byId('perf-fastest').textContent = belowThreshold ? '1 aktivna nit' : fastestWorkers === 1 ? '1 nit' : `${fastestWorkers} niti`;
-        byId('perf-insight').textContent = belowThreshold ? 'Ispod praga od 16.384 stanice sve izvedbe rade na jednoj niti.'
+        byId('perf-insight').textContent = belowThreshold ? 'Ispod praga od 16.384 aerodroma sve izvedbe rade na jednoj niti.'
             : fastestWorkers === 1 ? 'Sekvencijalna izvedba ima najkraće izmjereno vrijeme.'
             : `${decimal.format(ratios.get(fastestWorkers))}× u odnosu na jednu nit.`;
         byId('perf-check-label').textContent = isBuild ? 'Provjera stabla' : 'Provjere udaljenosti';

@@ -171,7 +171,7 @@ internal sealed class SimulationWindow : Form
             || !IsPositiveCount(stations) || (buildOnly ? queries != "0" : !IsPositiveCount(queries))
             || !IsWorkerSelection(workers, phase == "lv34"))
         {
-            SendBenchmarkMessage("benchmark-error", "Unesi ispravan broj stanica, upita i niti.");
+            SendBenchmarkMessage("benchmark-error", "Unesi ispravan broj aerodroma, upita i niti.");
             return;
         }
         string name;

@@ -19,13 +19,13 @@
             <header class="intro performance-intro">
                 <h1 id="performance-title">Performanse K-D stabla</h1>
                 <div class="segmented performance-phases" role="group" aria-label="Faza projekta">
-                    <button id="perf-lv3" type="button" aria-pressed="true">LV3 · Obrada upita</button>
-                    <button id="perf-lv4" type="button" aria-pressed="false">LV4 · Izgradnja stabla</button>
-                    <button id="perf-lv34" type="button" aria-pressed="false">LV3+LV4 · Ukupno vrijeme</button>
+                    <button id="perf-lv3" type="button" aria-pressed="true">Paralelni upiti</button>
+                    <button id="perf-lv4" type="button" aria-pressed="false">Paralelna izgradnja</button>
+                    <button id="perf-lv34" type="button" aria-pressed="false">Ukupno vrijeme</button>
                 </div>
             </header>
             <div class="panel performance-controls">
-                <label for="perf-distribution">Raspored stanica
+                <label for="perf-distribution">Raspored aerodroma u simulaciji
                     <select id="perf-distribution">
                         <option value="uniform">Uniformni</option>
                         <option value="clustered">Grupisani</option>
@@ -47,7 +47,7 @@
                         <option value="custom">Prilagođeno…</option>
                     </select>
                 </label>
-                <label for="perf-stations">Broj stanica
+                <label for="perf-stations">Broj aerodroma
                     <select id="perf-stations">
                         <option value="10000">10.000</option>
                         <option value="100000">100.000</option>
@@ -57,7 +57,7 @@
                         <option value="custom">Prilagođeno…</option>
                     </select>
                 </label>
-                <label id="perf-custom-stations-control" for="perf-custom-stations" hidden>Unesi broj stanica
+                <label id="perf-custom-stations-control" for="perf-custom-stations" hidden>Unesi broj aerodroma
                     <input id="perf-custom-stations" type="number" min="1" step="1" required>
                 </label>
                 <label id="perf-custom-queries-control" for="perf-custom-queries" hidden>Unesi broj upita

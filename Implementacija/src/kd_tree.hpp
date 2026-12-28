@@ -12,6 +12,16 @@
 struct Point {
     double x;
     double y;
+    double z = 0;
+
+    double coordinate(int axis) const {
+        if (axis == 0) return x;
+        return axis == 1 ? y : z;
+    }
+
+    bool valid() const {
+        return std::abs(x) <= 1e12 && std::abs(y) <= 1e12 && std::abs(z) <= 1e12;
+    }
 };
 
 struct Station {
@@ -25,7 +35,12 @@ struct SearchResult {
     std::size_t distanceChecks = 0;
 };
 
-inline constexpr double coordinateLimit = 1e12;
+inline double squaredDistance(Point a, Point b) {
+    const double dx = a.x - b.x;
+    const double dy = a.y - b.y;
+    const double dz = a.z - b.z;
+    return dx * dx + dy * dy + dz * dz;
+}
 
 
 
@@ -34,7 +49,7 @@ inline constexpr double coordinateLimit = 1e12;
 
 // Baseline: exactly one distance calculation for every station.
 inline std::optional<SearchResult> linearNearest(const std::vector<Station>& stations, Point query) {
-    if (!(std::abs(query.x) <= coordinateLimit && std::abs(query.y) <= coordinateLimit)) {
+    if (!query.valid()) {
         throw std::invalid_argument("Coordinates must be finite and within +/-1e12.");
     }
     if (stations.empty()) {
@@ -43,9 +58,7 @@ inline std::optional<SearchResult> linearNearest(const std::vector<Station>& sta
 
     SearchResult best;
     for (const Station& station : stations) {
-        const double dx = query.x - station.position.x;
-        const double dy = query.y - station.position.y;
-        const double distanceSquared = dx * dx + dy * dy;
+        const double distanceSquared = squaredDistance(query, station.position);
         ++best.distanceChecks;
 
         if (distanceSquared < best.distanceSquared ||
@@ -67,7 +80,11 @@ inline std::optional<SearchResult> linearNearest(const std::vector<Station>& sta
 
 class KdTree {
 public:
-    explicit KdTree(const std::vector<Station>& stations, std::size_t buildWorkers = 1) {
+    explicit KdTree(const std::vector<Station>& stations, std::size_t buildWorkers = 1,
+                    int dimensions = 2) : dimensions_(dimensions) {
+        if (dimensions != 2 && dimensions != 3) {
+            throw std::invalid_argument("Expected two or three dimensions.");
+        }
         if (buildWorkers == 0) {
             throw std::invalid_argument("At least one build worker is required.");
         }
@@ -80,7 +97,7 @@ public:
     }
 
     std::optional<SearchResult> nearest(Point query) const {
-        if (!(std::abs(query.x) <= coordinateLimit && std::abs(query.y) <= coordinateLimit)) {
+        if (!query.valid()) {
             throw std::invalid_argument("Coordinates must be finite and within +/-1e12.");
         }
         if (root_ == noNode) {
@@ -107,6 +124,7 @@ private:
     };
     std::vector<Node> nodes_;
     std::size_t root_ = noNode;
+    int dimensions_;
 
 
 
@@ -119,8 +137,7 @@ private:
     static void validateStations(const std::vector<Station>& stations) {
         std::unordered_set<std::size_t> stationIds;
         for (const Station& station : stations) {
-            if (!(std::abs(station.position.x) <= coordinateLimit &&
-                  std::abs(station.position.y) <= coordinateLimit)) {
+            if (!station.position.valid()) {
                 throw std::invalid_argument("Coordinates must be finite and within +/-1e12.");
             }
             if (!stationIds.insert(station.id).second) {
@@ -135,11 +152,11 @@ private:
             return noNode;
         }
 
-        const int splitAxis = depth % 2;
+        const int splitAxis = depth % dimensions_;
         const std::size_t median = begin + (end - begin) / 2;
         const auto compareOnAxis = [splitAxis](const Station& a, const Station& b) {
-            const double aCoordinate = splitAxis == 0 ? a.position.x : a.position.y;
-            const double bCoordinate = splitAxis == 0 ? b.position.x : b.position.y;
+            const double aCoordinate = a.position.coordinate(splitAxis);
+            const double bCoordinate = b.position.coordinate(splitAxis);
             return aCoordinate == bCoordinate ? a.id < b.id : aCoordinate < bCoordinate;
         };
 
@@ -177,9 +194,7 @@ private:
         }
 
         const Node& node = nodes_[index];
-        const double dx = query.x - node.station.position.x;
-        const double dy = query.y - node.station.position.y;
-        const double distanceSquared = dx * dx + dy * dy;
+        const double distanceSquared = squaredDistance(query, node.station.position);
         ++best.distanceChecks;
 
         if (distanceSquared < best.distanceSquared ||
@@ -188,7 +203,7 @@ private:
             best.distanceSquared = distanceSquared;
         }
 
-        const double delta = node.axis == 0 ? dx : dy;
+        const double delta = query.coordinate(node.axis) - node.station.position.coordinate(node.axis);
         const bool queryIsOnLeft = delta < 0;
         const std::size_t nearBranch = queryIsOnLeft ? node.left : node.right;
         const std::size_t farBranch = queryIsOnLeft ? node.right : node.left;

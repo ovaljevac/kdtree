@@ -1,0 +1,19 @@
+workers,batches,mean_ms
+1,1000,3.4696761
+Elapsed Time: 3.662s
+    CPU Time: 3.606s
+        Effective Time: 3.606s
+        Spin Time: 0s
+        Overhead Time: 0s
+    Total Thread Count: 1
+    Paused Time: 0s
+
+Top Hotspots
+Function         Module           CPU Time  % of CPU Time(%)
+---------------  ---------------  --------  ----------------
+KdTree::search   kd_airports.exe    0.365s             10.1%
+squaredDistance  kd_airports.exe    0.270s              7.5%
+KdTree::search   kd_airports.exe    0.246s              6.8%
+squaredDistance  kd_airports.exe    0.244s              6.8%
+KdTree::search   kd_airports.exe    0.241s              6.7%
+[Others]         N/A                2.241s             62.1%

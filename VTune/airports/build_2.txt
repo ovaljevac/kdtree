@@ -1,0 +1,25 @@
+workers,batches,mean_ms
+2,300,10.7656886667
+Elapsed Time: 3.398s
+    CPU Time: 2.824s
+        Effective Time: 2.316s
+        Spin Time: 0.508s
+         | A significant portion of CPU time is spent waiting. Use this metric
+         | to discover which synchronizations are spinning. Consider adjusting
+         | spin wait parameters, changing the lock implementation (for example,
+         | by backing off then descheduling), or adjusting the synchronization
+         | granularity.
+         |
+        Overhead Time: 0s
+    Total Thread Count: 302
+    Paused Time: 0s
+
+Top Hotspots
+Function                                                                                                                                                                              Module           CPU Time  % of CPU Time(%)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------  --------  ----------------
+WaitForSingleObjectEx                                                                                                                                                                 KERNELBASE.dll     0.492s             17.4%
+std::unordered_set<unsigned long long, std::hash<unsigned long long>, std::equal_to<unsigned long long>, std::allocator<unsigned long long>>::insert                                  kd_airports.exe    0.398s             14.1%
+malloc_base                                                                                                                                                                           ucrtbase.dll       0.391s             13.9%
+std::unordered_set<unsigned long long, std::hash<unsigned long long>, std::equal_to<unsigned long long>, std::allocator<unsigned long long>>::~unordered_set                          kd_airports.exe    0.347s             12.3%
+KdTree::build(std::vector<Station, std::allocator<Station>>&, unsigned long long, unsigned long long, int, unsigned long long)::{lambda(Station const&Station const&)#1}::operator()  kd_airports.exe    0.166s              5.9%
+[Others]                                                                                                                                                                              N/A                1.030s             36.5%

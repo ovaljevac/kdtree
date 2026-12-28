@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 GRAPHS = ROOT / 'graphs'
 GRAPHS.mkdir(exist_ok=True)
 THREADS = (1, 2, 4, 8)
-LAYOUTS = {'uniform': 'Uniformne stanice', 'clustered': 'Grupisane stanice'}
+LAYOUTS = {'uniform': 'Uniformni aerodromi', 'clustered': 'Grupisani aerodromi'}
 MODES = {'serial': 'Sekvencijalno', 'lv3': 'Paralelni upiti', 'lv34': 'Paralelna izgradnja i upiti'}
 COLORS = {'serial': '#50637A', 'lv3': '#0867AF', 'lv34': '#008477', 'build': '#BE5A1A'}
 INK = '#14283B'
@@ -155,7 +155,7 @@ def phases(layout):
     name = '03_faze_' + layout
     create(name, 'Vrijeme po fazama  ·  ' + LAYOUTS[layout], SUBTITLE,
            [('build','Izgradnja stabla'),('lv34','Obrada upita')],
-           'Svaki grafikon ima vlastitu skalu. Izgradnja uključuje validaciju i kopiranje stanica. Upiti se obrađuju u blokovima od 500.000.')
+           'Svaki grafikon ima vlastitu skalu. Izgradnja uključuje validaciju i kopiranje aerodroma. Upiti se obrađuju u blokovima od 500.000.')
     for j, (field, title, color) in enumerate([('build_ms','Izgradnja stabla','build'),('query_ms','Obrada upita','lv34')]):
         x = 35 + j*470
         maximum = 200 if j==0 else (5 if layout=='uniform' else 10)
@@ -225,7 +225,7 @@ def scaling(throughput):
 def vtune_times():
     name = '04_vtune'
     create(name, 'Vrijeme izvršavanja uz aktivan Intel VTune',
-           'Hotspots  ·  500.000 uniformno raspoređenih stanica  ·  5 miliona upita  ·  Intel Core i3-10100F',
+           'Hotspots  ·  500.000 uniformno raspoređenih aerodroma  ·  5 miliona upita  ·  Intel Core i3-10100F',
            [('build','Izgradnja stabla'), ('lv3','Obrada upita')],
            'Vremena iz C++ programa tokom profiliranja. Izgradnja je medijana devet mjerenja po broju niti. Obrada upita mjerena je jednom.')
     for j, (file, key, title, color) in enumerate([
@@ -250,7 +250,7 @@ def vtune_times():
 
 if __name__ == '__main__':
     DATA = read_data()
-    SUBTITLE = '500.000 stanica  ·  5 miliona upita  ·  5 ponavljanja po konfiguraciji  ·  Intel Core i3-10100F'
+    SUBTITLE = '500.000 aerodroma  ·  5 miliona upita  ·  5 ponavljanja po konfiguraciji  ·  Intel Core i3-10100F'
     compare('01_ukupno_vrijeme',False)
     compare('02_ubrzanje',True)
     for layout in LAYOUTS:

@@ -1,4 +1,4 @@
-param([ValidateSet('demo','test','benchmark','parallel','lv4','all')][string]$Mode='demo')
+param([ValidateSet('demo','test','benchmark','parallel','lv4','airports','all')][string]$Mode='demo')
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
@@ -6,6 +6,14 @@ try {
     if (-not (Test-Path -LiteralPath $compiler)) { throw 'Install a C++17 compiler (g++) or add it to PATH.' }
     $env:PATH = (Split-Path -Parent $compiler) + ';' + $env:PATH
     New-Item -ItemType Directory -Force -Path build,results | Out-Null
+    if ($Mode -eq 'airports') {
+        & $compiler -std=c++17 -O2 -g -Wall -Wextra -Wpedantic -static -pthread -o build/kd_airports.exe src/benchmark_airports.cpp
+        if ($LASTEXITCODE -ne 0) { throw 'Airport benchmark compilation failed.' }
+        & ./build/kd_airports.exe data/airports.csv validate | Set-Content -Encoding ascii results/airports_validation.csv
+        if ($LASTEXITCODE -ne 0) { throw 'Airport validation failed.' }
+        & ./build/kd_airports.exe data/airports.csv measure | Set-Content -Encoding ascii results/airports_benchmark.csv
+        if ($LASTEXITCODE -ne 0) { throw 'Airport benchmark failed.' }
+    }
     if ($Mode -in @('demo','benchmark','all')) {
         & $compiler -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -pthread -o build/kd_demo.exe src/main.cpp
         if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }

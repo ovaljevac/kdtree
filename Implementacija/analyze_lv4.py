@@ -145,7 +145,7 @@ def main():
     commands = "\n".join("\\newcommand{\\" + name + "}{" + value + "}" for name, value in macros.items())
     FIGURES.mkdir(parents=True, exist_ok=True)
     (FIGURES / "lv4_results.tex").write_text(commands + "\n", encoding="utf-8")
-    speedup_plot(build, BUILD_REPETITIONS, ["10.000", "100.000", "500.000"], "Broj stanica", "lv4_izgradnja.pdf")
+    speedup_plot(build, BUILD_REPETITIONS, ["10.000", "100.000", "500.000"], "Broj aerodroma", "lv4_izgradnja.pdf")
     speedup_plot(query, QUERY_REPETITIONS, ["1.000", "10 miliona", "30 miliona"], "Broj upita", "lv4_upiti.pdf")
     print(f"Validated {sum(map(len, build_groups.values()))} build and {sum(map(len, query_groups.values()))} query measurements.")
 

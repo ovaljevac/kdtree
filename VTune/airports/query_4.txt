@@ -1,0 +1,25 @@
+workers,batches,mean_ms
+4,1000,9.6291833
+Elapsed Time: 9.860s
+    CPU Time: 2.051s
+        Effective Time: 0.609s
+        Spin Time: 1.442s
+         | A significant portion of CPU time is spent waiting. Use this metric
+         | to discover which synchronizations are spinning. Consider adjusting
+         | spin wait parameters, changing the lock implementation (for example,
+         | by backing off then descheduling), or adjusting the synchronization
+         | granularity.
+         |
+        Overhead Time: 0s
+    Total Thread Count: 3,004
+    Paused Time: 0s
+
+Top Hotspots
+Function                                                                                       Module           CPU Time  % of CPU Time(%)
+---------------------------------------------------------------------------------------------  ---------------  --------  ----------------
+WaitForSingleObjectEx                                                                          KERNELBASE.dll     1.371s             66.8%
+std::vector<std::optional<SearchResult>, std::allocator<std::optional<SearchResult>>>::vector  kd_airports.exe    0.067s              3.3%
+beginthreadex                                                                                  ucrtbase.dll       0.049s              2.4%
+KdTree::search                                                                                 kd_airports.exe    0.049s              2.4%
+squaredDistance                                                                                kd_airports.exe    0.046s              2.3%
+[Others]                                                                                       N/A                0.468s             22.8%

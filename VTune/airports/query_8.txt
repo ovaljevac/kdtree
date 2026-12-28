@@ -1,0 +1,25 @@
+workers,batches,mean_ms
+8,1000,14.6947437
+Elapsed Time: 14.910s
+    CPU Time: 1.704s
+        Effective Time: 0.437s
+        Spin Time: 1.267s
+         | A significant portion of CPU time is spent waiting. Use this metric
+         | to discover which synchronizations are spinning. Consider adjusting
+         | spin wait parameters, changing the lock implementation (for example,
+         | by backing off then descheduling), or adjusting the synchronization
+         | granularity.
+         |
+        Overhead Time: 0s
+    Total Thread Count: 7,004
+    Paused Time: 0s
+
+Top Hotspots
+Function               Module           CPU Time  % of CPU Time(%)
+---------------------  ---------------  --------  ----------------
+WaitForSingleObjectEx  KERNELBASE.dll     1.196s             70.2%
+beginthreadex          ucrtbase.dll       0.042s              2.5%
+squaredDistance        kd_airports.exe    0.041s              2.4%
+SleepEx                KERNELBASE.dll     0.035s              2.1%
+squaredDistance        kd_airports.exe    0.032s              1.9%
+[Others]               N/A                0.357s             21.0%
