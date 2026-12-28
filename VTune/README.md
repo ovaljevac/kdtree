@@ -9,14 +9,14 @@ Grafikoni 01–03 prikazuju vremena C++ programa bez aktivnog profilera. Za svak
 | Izvedba | Niti za izgradnju | Niti za upite |
 |---|---:|---:|
 | Sekvencijalno | 1 | 1 |
-| LV3 | 1 | 2, 4 ili 8 |
-| LV3+LV4 | 2, 4 ili 8 | 2, 4 ili 8 |
+| Paralelni upiti | 1 | 2, 4 ili 8 |
+| Paralelna izgradnja i upiti | 2, 4 ili 8 | 2, 4 ili 8 |
 
 Ukupno vrijeme je zbir izgradnje i obrade upita unutar jednog ponavljanja. Izgradnja uključuje validaciju, kopiranje i alokaciju. Obrada obuhvata pokretanje niti i čekanje rezultata u blokovima od 500.000 upita. Generisanje podataka i provjera rezultata su izvan mjerenih faza.
 
 Vrijeme na grafikonu 01 je medijana pet zbirova. Za jednu nit prikazano je pet samostalnih pokretanja. Za grafikon 02 svaki paralelni rezultat uparen je sa sekvencijalnim rezultatom iz istog pokretanja. Prikazana je medijana pet omjera. Zbog toga se ubrzanje može razlikovati od omjera prikazanih medijana. Grafikon 03 prikazuje medijane faza za kombinovanu izvedbu.
 
-Kod uniformne raspodjele prelazak sa četiri na osam niti skratio je obradu upita sa 999 na 713 ms, a izgradnju sa 87,8 na 81,4 ms. Kod grupisane raspodjele obrada je pala sa 2.404 na 1.724 ms, a izgradnja sa 94,1 na 89,4 ms. Uz osam niti paralelna izgradnja dodatno je smanjila medijanu ukupnog vremena za oko 73 ms kod uniformnih i 97 ms kod grupisanih stanica u odnosu na LV3.
+Kod uniformne raspodjele prelazak sa četiri na osam niti skratio je obradu upita sa 999 na 713 ms, a izgradnju sa 87,8 na 81,4 ms. Kod grupisane raspodjele obrada je pala sa 2.404 na 1.724 ms, a izgradnja sa 94,1 na 89,4 ms. Uz osam niti paralelna izgradnja dodatno je smanjila medijanu ukupnog vremena za oko 73 ms kod uniformnih i 97 ms kod grupisanih stanica u odnosu na izvedbu s paralelnim upitima.
 
 Program je upoređivao ID stanice, kvadrat udaljenosti i broj provjera s rezultatima sekvencijalne izvedbe. Sva pokretanja su završila uspješno. Za uniformne stanice bilo je 126.662.054 provjera udaljenosti, a za grupisane 1.031.800.146 po izvedbi.
 

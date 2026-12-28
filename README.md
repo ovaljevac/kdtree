@@ -14,13 +14,13 @@ Iz glavnog direktorija u PowerShellu pokreni `./Implementacija/run.ps1 demo`. Gl
 
 Na Windowsu dvaput klikni `Aplikacija/Pokreni aplikaciju.cmd` iz glavnog foldera projekta. Aplikacija koristi Microsoft Edge WebView2 Runtime i radi bez interneta. Za prenos na drugi računar kopiraj cijeli folder `Aplikacija`. Iz direktorija `Implementacija` možeš pokrenuti `./simulacija3d/desktop/build.ps1` za ponovno prevođenje u `Aplikacija/Program`. Skripta za izgradnju po potrebi preuzima WebView2 SDK s NuGeta.
 
-U kartici **Performanse** dostupna su tri poređenja:
+U kartici **Performanse** dostupna su tri poređenja. U aplikaciji oznaka LV3 označava paralelne upite, LV4 paralelnu izgradnju, a LV3+LV4 obje faze.
 
-- **LV3 · Obrada upita** poredi obradu nad gotovim stablom. Jedna sekunda izmjerene obrade odgovara jednoj sekundi leta.
-- **LV4 · Izgradnja stabla** mjeri vrijeme izgradnje indeksa. Skupovi od najmanje 5 miliona stanica mjere se jednom po konfiguraciji. Za kraća mjerenja postoji opcija 20× sporije reprodukcije. Grananje stabala je shematsko.
-- **LV3+LV4 · Ukupno vrijeme** nudi brze scenarije s 5 miliona stanica i 30, 60 ili 100 miliona upita. Za izabrani broj niti N prikazuje izvedbe 1 + 1, 1 + N i N + N, pri čemu brojevi označavaju niti za izgradnju i upite. Ako izabereš jednu nit, prikazuje se samo osnovna izvedba. Svaka izvedba zasebno gradi stablo nad istim stanicama. Avioni polete po završetku izgradnje i slete po završetku obrade.
+- **Paralelna obrada upita** poredi obradu nad gotovim stablom. Jedna sekunda izmjerene obrade odgovara jednoj sekundi leta.
+- **Paralelna izgradnja stabla** mjeri vrijeme izgradnje indeksa. Skupovi od najmanje 5 miliona stanica mjere se jednom po konfiguraciji. Za kraća mjerenja postoji opcija 20× sporije reprodukcije. Grananje stabala je shematsko.
+- **Ukupno vrijeme izgradnje i obrade upita** nudi brze scenarije s 5 miliona stanica i 30, 60 ili 100 miliona upita. Za izabrani broj niti N prikazuje izvedbe 1 + 1, 1 + N i N + N, pri čemu brojevi označavaju niti za izgradnju i upite. Ako izabereš jednu nit, prikazuje se samo osnovna izvedba. Svaka izvedba zasebno gradi stablo nad istim stanicama. Avioni polete po završetku izgradnje i slete po završetku obrade.
 
-Odaberi vrijednost s liste ili **Prilagođeno…** i upiši broj stanica i, u režimima koji obrađuju upite, broj upita. Izbor niti prati broj logičkih procesora koje Windows prijavi aplikaciji. U LV3 i LV4 možeš pokrenuti standardno poređenje s dostupnim konfiguracijama između 1, 2 i 4 niti ili uporediti osnovnu izvedbu s odabranim brojem niti. Za izgradnju je izabrani broj gornja granica. Podstabla s manje od 16.384 stanice grade se sekvencijalno.
+Odaberi vrijednost s liste ili **Prilagođeno…** i upiši broj stanica i, u režimima koji obrađuju upite, broj upita. Izbor niti prati broj logičkih procesora koje Windows prijavi aplikaciji. Za odvojena mjerenja izgradnje i obrade upita možeš pokrenuti standardno poređenje s dostupnim konfiguracijama između 1, 2 i 4 niti ili uporediti osnovnu izvedbu s odabranim brojem niti. Za izgradnju je izabrani broj gornja granica. Podstabla s manje od 16.384 stanice grade se sekvencijalno.
 
 **Pokreni mjerenje** pokreće priloženi C++ benchmark za odabrani raspored i veličinu. Zajednički režim prikazuje koliko je upita obrađeno i provjereno. **Prekini mjerenje** zaustavlja aktivno mjerenje. Dodatni rezultati za velike uniformne skupove nalaze se u `results/benchmark_build_large.csv` i `results/benchmark_pipeline.csv`, a pri izgradnji se ugrađuju u aplikaciju. Nova mjerenja ostaju u trenutnoj sesiji aplikacije.
 
@@ -58,13 +58,13 @@ Demo: vozilo na (9, 2), najbliža stanica ID 4 na (8, 1), kvadrat udaljenosti 2.
 
 `./run.ps1 parallel` mjeri obradu 1.000, 10.000.000 i 30.000.000 upita s 1, 2 i 4 niti na 10.000 uniformno ili grupisano raspoređenih stanica. Za 1.000 upita prikazuje se medijana sedam mjerenja. Veći scenariji mjere se jednom po broju niti, u blokovima do 500.000 upita kako bi potrošnja memorije ostala ograničena. Zbir vremena blokova uključuje pokretanje i čekanje niti. Za svaki blok sve izvedbe dobijaju iste upite, a redoslijed mjerenja se rotira. Izvan mjerenja se ID, kvadrat udaljenosti i broj provjera porede sa sekvencijalnim rezultatima. Sirova mjerenja spremaju se u `results/benchmark_parallel.csv`.
 
-## Paralelna izgradnja i mjerenja za LV4
+## Paralelna izgradnja stabla
 
 `KdTree(stations, 4)` dopušta do četiri niti pri izgradnji. Nakon izbora medijane pozivajuća nit obrađuje desni raspon, a dodatni zadatak lijevi. Svako podstablo dobija dio budžeta niti. Za raspone manje od 16.384 stanice izgradnja je sekvencijalna. Čvorovi se unaprijed alociraju i upisuju na indeks medijane, pa dvije grane imaju odvojene upise. `KdTree(stations)` koristi jednu nit.
 
 `./run.ps1 lv4` odvojeno mjeri izgradnju i obradu upita s 1, 2 i 4 niti. Koristi tri sjemena za svaku raspodjelu stanica. Izgradnja se mjeri triput po skupu. Obrada 1.000, 10 miliona i 30 miliona upita mjeri se redom pet, dva i jedan put po skupu. Obrada 30 miliona upita tako daje tri nezavisna mjerenja po raspodjeli i broju niti. CSV fajlovi `results/benchmark_build_lv4.csv` i `results/benchmark_queries_lv4.csv` čuvaju sva pojedinačna mjerenja. Komanda `python analyze_lv4.py` generiše tabele i grafikone za izvještaj iz tih CSV fajlova.
 
-## Šta je završeno za Lab 2
+## Poređenje linearne pretrage i K-D stabla
 
 - linearna pretraga i izgradnja stabla izborom medijane po naizmjeničnim osama
 - tačna pretraga najbliže stanice, determinističko izjednačenje po manjem ID-u
@@ -74,7 +74,7 @@ Demo: vozilo na (9, 2), najbliža stanica ID 4 na (8, 1), kvadrat udaljenosti 2.
 
 `results/benchmark_raw.csv` čuva svako mjerenje. `analyze_results.py` pravi sažetak i grafikone uz Python i matplotlib. Za ponovnu analizu pokrenite `python analyze_results.py` u okruženju s instaliranim matplotlibom. Podaci i algoritam su nezavisni od tog alata.
 
-Početni eksperiment LV2 koristi jednu realizaciju podataka za svaki scenario. Pet ponavljanja vremena nisu pet nezavisnih skupova podataka. Rezultati se ne mogu generalizovati na stvarnu mrežu punionica.
+Početni eksperiment koristi jednu realizaciju podataka za svaki scenario. Pet ponavljanja vremena nisu pet nezavisnih skupova podataka. Rezultati se ne mogu generalizovati na stvarnu mrežu punionica.
 
 ## Redoslijed demonstracije
 
